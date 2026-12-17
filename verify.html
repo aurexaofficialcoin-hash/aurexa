@@ -4,95 +4,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AUREXA VERIFY</title>
-
+<title>AUREXA VERIFY 2.0</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#080e1d;
- color:white;
- text-align:center;
- padding:25px 16px;
+ margin:0;padding:22px 15px;
+ background:#080e1d;color:white;
+ font-family:Arial,sans-serif;text-align:center
 }
-.logo{
- color:#f2d16c;
- font-size:30px;
- font-weight:bold;
- letter-spacing:4px;
- margin-top:20px;
-}
-h1{color:#80baff;margin-top:35px}
+.logo{color:#f2d16c;font-size:30px;font-weight:bold;letter-spacing:4px}
+h1{color:#80baff;margin-top:30px}
 p{color:#b9c7dc;line-height:1.6}
 .card{
- max-width:500px;
- margin:30px auto;
- padding:25px;
- background:#101c32;
- border:1px solid #29466e;
- border-radius:15px;
+ max-width:520px;margin:25px auto;padding:22px;
+ background:#101c32;border:1px solid #29466e;
+ border-radius:14px
 }
-input[type=file]{
- width:100%;
- padding:15px;
- background:#182943;
- color:white;
- border-radius:8px;
- margin:15px 0;
+input{
+ width:100%;padding:13px;margin:12px 0;
+ background:#182943;color:white;border-radius:8px
 }
 button{
- background:#e8c65a;
- color:#080e1d;
- border:0;
- padding:14px 25px;
- border-radius:8px;
- font-weight:bold;
- font-size:16px;
- cursor:pointer;
+ padding:13px 22px;border:0;border-radius:8px;
+ background:#e8c65a;color:#080e1d;
+ font-weight:bold;font-size:15px;margin-top:15px
 }
 .result{
- margin-top:20px;
- padding:15px;
- background:#080e1d;
- border-radius:8px;
- overflow-wrap:anywhere;
- text-align:left;
+ margin-top:20px;padding:18px;background:#080e1d;
+ border-radius:9px;overflow-wrap:anywhere
 }
-.hash{color:#80baff;font-size:13px}
-.status{color:#6ee7a0;font-weight:bold}
-footer{margin-top:50px;color:#78879c;font-size:13px}
+.hash{font-size:12px;color:#80baff}
+.match{color:#6ee7a0;font-size:23px;font-weight:bold}
+.nomatch{color:#ff7777;font-size:23px;font-weight:bold}
+footer{margin:40px 0;color:#78879c;font-size:13px}
 </style>
 </head>
-
 <body>
 
 <div class="logo">AUREXA</div>
-<h1>AUREXA VERIFY</h1>
-
-<p>Digital File Verification System</p>
+<h1>AUREXA VERIFY 2.0</h1>
+<p>Digital File Integrity & Comparison System</p>
 
 <div class="card">
-<h2>Verify Your File</h2>
+<h2>File Comparison</h2>
+<p>Select two files to compare their SHA-256 fingerprints.</p>
 
-<p>Select any file to generate its unique SHA-256 fingerprint.</p>
+<label>First File</label>
+<input type="file" id="file1">
 
-<input type="file" id="file">
+<label>Second File</label>
+<input type="file" id="file2">
 
-<button onclick="verifyFile()">VERIFY FILE</button>
+<button onclick="compareFiles()">COMPARE FILES</button>
 
 <div id="result" class="result">
-Your verification result will appear here.
+Your comparison result will appear here.
 </div>
 </div>
 
 <div class="card">
-<h2>What is AUREXA Verify?</h2>
+<h2>How It Works</h2>
 <p>
-AUREXA Verify creates a digital fingerprint
-of your file using SHA-256 technology.
-You can use this fingerprint to check
-whether a file has changed.
+AUREXA generates SHA-256 fingerprints
+for both files and compares them.
+Matching fingerprints mean identical
+file contents.
 </p>
 </div>
 
@@ -103,58 +79,58 @@ Secure. Verify. Empower.<br>
 </footer>
 
 <script>
-async function verifyFile(){
+async function getHash(file){
+ const data = await file.arrayBuffer();
+ const hash = await crypto.subtle.digest("SHA-256",data);
+ return Array.from(new Uint8Array(hash))
+ .map(b=>b.toString(16).padStart(2,"0"))
+ .join("");
+}
 
- const file = document.getElementById("file").files[0];
- const result = document.getElementById("result");
+async function compareFiles(){
+ const f1=document.getElementById("file1").files[0];
+ const f2=document.getElementById("file2").files[0];
+ const result=document.getElementById("result");
 
- if(!file){
-  result.innerHTML="Please select a file first.";
+ if(!f1 || !f2){
+  result.textContent="Please select both files first.";
   return;
  }
 
- result.innerHTML="Generating fingerprint...";
+ result.textContent="Comparing files...";
 
  try{
-  const data = await file.arrayBuffer();
+  const [h1,h2]=await Promise.all([
+   getHash(f1),getHash(f2)
+  ]);
 
-  const hash = await crypto.subtle.digest(
-   "SHA-256",data
-  );
-
-  const fingerprint = Array.from(
-   new Uint8Array(hash)
-  ).map(b=>b.toString(16).padStart(2,"0")).join("");
+  const same=h1===h2;
 
   result.innerHTML=`
-   <p class="status">✓ FINGERPRINT GENERATED</p>
-   <p><b>File Name:</b> ${escapeHTML(file.name)}</p>
-   <p><b>File Size:</b> ${file.size} bytes</p>
-   <p><b>Algorithm:</b> SHA-256</p>
-   <p><b>Digital Fingerprint:</b></p>
-   <p class="hash">${fingerprint}</p>
-   <button onclick="copyHash('${fingerprint}')">
-   COPY FINGERPRINT
-   </button>
+   <div class="${same?'match':'nomatch'}">
+   ${same?'✓ MATCH':'✕ NOT MATCH'}
+   </div>
+   <p>First File: ${escapeHTML(f1.name)}</p>
+   <p>Second File: ${escapeHTML(f2.name)}</p>
+   <p><b>First Fingerprint</b></p>
+   <div class="hash">${h1}</div>
+   <p><b>Second Fingerprint</b></p>
+   <div class="hash">${h2}</div>
+   <p>${same?
+   'Both files have identical contents.':
+   'The file contents are different.'}</p>
   `;
-
- }catch(error){
-  result.innerHTML="Verification failed. Please try again.";
+ }catch(e){
+  result.textContent="Comparison failed. Please try again.";
  }
 }
 
-function escapeHTML(value){
- return value.replace(/[&<>"']/g, c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",
-  '"':"&quot;","'":"&#39;"
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;',
+ '"':'&quot;',"'":'&#39;'
  }[c]));
 }
-
-async function copyHash(hash){
- await navigator.clipboard.writeText(hash);
- alert("Fingerprint copied!");
-}
 </script>
-
 </body>
 </html>
