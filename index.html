@@ -1,57 +1,320 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AUREXA</title>
+
+<title>AUREXA | AI + Blockchain Ecosystem</title>
+
+<meta name="description" content="AUREXA is building an AI and Blockchain powered digital trust and verification ecosystem.">
+
 <style>
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#0b1020;
-color:white;
-text-align:center;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
 }
-header{
-padding:60px 20px;
+
+body {
+  font-family: Arial, sans-serif;
+  background: #080e1d;
+  color: #ffffff;
+  line-height: 1.6;
 }
-h1{
-font-size:48px;
-color:#FFD700;
-margin-bottom:10px;
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  border-bottom: 1px solid #1b2b48;
 }
-p{
-font-size:20px;
-color:#ddd;
+
+.logo {
+  color: #e8c65a;
+  font-size: 27px;
+  font-weight: bold;
+  letter-spacing: 3px;
 }
-.button{
-display:inline-block;
-margin-top:30px;
-padding:15px 30px;
-background:#FFD700;
-color:#000;
-text-decoration:none;
-border-radius:10px;
-font-weight:bold;
+
+nav a {
+  color: #cbd5e1;
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 14px;
 }
-footer{
-margin-top:80px;
-padding:20px;
-color:#888;
+
+.hero {
+  min-height: 570px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 90px 20px;
+  background:
+    radial-gradient(ellipse at center,
+    #142c55 0%, #080e1d 70%);
+}
+
+.tag {
+  color: #72baff;
+  border: 1px solid #285b9b;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 9vw, 82px);
+  letter-spacing: 8px;
+  color: #f2d16c;
+  margin: 22px 0 5px;
+}
+
+.hero h2 {
+  font-size: clamp(20px, 4vw, 30px);
+  margin-bottom: 18px;
+}
+
+.hero p {
+  max-width: 650px;
+  color: #b8c6d9;
+  font-size: 17px;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 14px 28px;
+  background: linear-gradient(90deg,#e8c65a,#fff0a8);
+  color: #07101e;
+  text-decoration: none;
+  border-radius: 7px;
+  font-weight: bold;
+}
+
+section {
+  padding: 75px 8%;
+  text-align: center;
+}
+
+.section-title {
+  color: #f2d16c;
+  font-size: 32px;
+  margin-bottom: 18px;
+}
+
+.intro {
+  max-width: 720px;
+  margin: auto;
+  color: #aebbd0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns:
+  repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
+  margin-top: 40px;
+}
+
+.card {
+  background: #101c32;
+  border: 1px solid #263d60;
+  padding: 30px 22px;
+  border-radius: 13px;
+  text-align: left;
+}
+
+.card h3 {
+  color: #7dbaff;
+  margin-bottom: 12px;
+  font-size: 21px;
+}
+
+.card p {
+  color: #b8c6d9;
+  font-size: 15px;
+}
+
+.token {
+  background: linear-gradient(135deg,#142d50,#0c1426);
+}
+
+.roadmap {
+  max-width: 650px;
+  margin: 35px auto 0;
+  text-align: left;
+}
+
+.roadmap div {
+  border-left: 3px solid #e8c65a;
+  padding: 5px 0 25px 25px;
+  margin-left: 10px;
+}
+
+.roadmap h3 {
+  color: #e8c65a;
+}
+
+.roadmap p {
+  color: #b8c6d9;
+  font-size: 14px;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 12px;
+  color: #7dbaff;
+  border: 1px solid #285b9b;
+  padding: 5px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+footer {
+  padding: 35px 20px;
+  text-align: center;
+  border-top: 1px solid #263d60;
+  color: #8593a8;
+  font-size: 13px;
+}
+
+footer strong {
+  color: #e8c65a;
 }
 </style>
 </head>
+
 <body>
 
-<header>
-<h1>AUREXA</h1>
-<p>Secure. Verify. Empower.</p>
-<p>AI + Blockchain Verification Ecosystem</p>
-<a class="button" href="#">Coming Soon</a>
+<nav>
+  <div class="logo">AUREXA</div>
+  <div>
+    <a href="#about">About</a>
+    <a href="#technology">Technology</a>
+    <a href="#roadmap">Roadmap</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <span class="tag">THE FUTURE OF DIGITAL TRUST</span>
+
+  <h1>AUREXA</h1>
+
+  <h2>Secure. Verify. Empower.</h2>
+
+  <p>
+    Building a smarter digital future through
+    Artificial Intelligence and Blockchain technology.
+    Our mission is to make digital information
+    more transparent, verifiable and trustworthy.
+  </p>
+
+  <a href="#about" class="btn">Explore AUREXA</a>
 </header>
 
+<section id="about">
+  <h2 class="section-title">About AUREXA</h2>
+
+  <p class="intro">
+    AUREXA is an emerging technology ecosystem
+    focused on AI-powered digital verification
+    and blockchain-based trust infrastructure.
+    We aim to make the digital world safer
+    and more transparent.
+  </p>
+</section>
+
+<section id="technology">
+  <h2 class="section-title">Our Technology Vision</h2>
+
+  <p class="intro">
+    Three building blocks for a more trustworthy
+    digital ecosystem.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>AI Verification</h3>
+      <p>
+        Exploring AI tools to help identify
+        digital content signals and assess
+        authenticity.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Blockchain Trust</h3>
+      <p>
+        Exploring tamper-evident records
+        and transparent verification proofs
+        using blockchain technology.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Digital Identity</h3>
+      <p>
+        Building a vision for secure digital
+        identity and trusted online interactions.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="token">
+  <h2 class="section-title">AURX Ecosystem</h2>
+
+  <p class="intro">
+    AURX is the proposed digital token
+    concept for the future AUREXA ecosystem.
+    Its utility, tokenomics and technical
+    design are still under development.
+  </p>
+
+  <span class="status">TOKEN DEVELOPMENT: NOT LAUNCHED</span>
+</section>
+
+<section id="roadmap">
+  <h2 class="section-title">Our Roadmap</h2>
+
+  <div class="roadmap">
+
+    <div>
+      <h3>Phase 01 – Foundation</h3>
+      <p>Brand identity, website and project research.</p>
+    </div>
+
+    <div>
+      <h3>Phase 02 – AI Development</h3>
+      <p>Research and prototype of digital verification tools.</p>
+    </div>
+
+    <div>
+      <h3>Phase 03 – Blockchain</h3>
+      <p>Developing and testing verification infrastructure.</p>
+    </div>
+
+    <div>
+      <h3>Phase 04 – AURX Ecosystem</h3>
+      <p>Token design, utility research and security review.</p>
+    </div>
+
+  </div>
+</section>
+
 <footer>
-© 2026 AUREXA • All Rights Reserved
+  <strong>AUREXA</strong>
+  <p>Secure. Verify. Empower.</p>
+  <p>Building the future of AI + Blockchain.</p>
+  <p>© 2026 AUREXA. All Rights Reserved.</p>
 </footer>
 
 </body>
