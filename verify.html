@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUREXA VERIFY</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#080e1d;
+ color:white;
+ text-align:center;
+ padding:25px 16px;
+}
+.logo{
+ color:#f2d16c;
+ font-size:30px;
+ font-weight:bold;
+ letter-spacing:4px;
+ margin-top:20px;
+}
+h1{color:#80baff;margin-top:35px}
+p{color:#b9c7dc;line-height:1.6}
+.card{
+ max-width:500px;
+ margin:30px auto;
+ padding:25px;
+ background:#101c32;
+ border:1px solid #29466e;
+ border-radius:15px;
+}
+input[type=file]{
+ width:100%;
+ padding:15px;
+ background:#182943;
+ color:white;
+ border-radius:8px;
+ margin:15px 0;
+}
+button{
+ background:#e8c65a;
+ color:#080e1d;
+ border:0;
+ padding:14px 25px;
+ border-radius:8px;
+ font-weight:bold;
+ font-size:16px;
+ cursor:pointer;
+}
+.result{
+ margin-top:20px;
+ padding:15px;
+ background:#080e1d;
+ border-radius:8px;
+ overflow-wrap:anywhere;
+ text-align:left;
+}
+.hash{color:#80baff;font-size:13px}
+.status{color:#6ee7a0;font-weight:bold}
+footer{margin-top:50px;color:#78879c;font-size:13px}
+</style>
+</head>
+
+<body>
+
+<div class="logo">AUREXA</div>
+<h1>AUREXA VERIFY</h1>
+
+<p>Digital File Verification System</p>
+
+<div class="card">
+<h2>Verify Your File</h2>
+
+<p>Select any file to generate its unique SHA-256 fingerprint.</p>
+
+<input type="file" id="file">
+
+<button onclick="verifyFile()">VERIFY FILE</button>
+
+<div id="result" class="result">
+Your verification result will appear here.
+</div>
+</div>
+
+<div class="card">
+<h2>What is AUREXA Verify?</h2>
+<p>
+AUREXA Verify creates a digital fingerprint
+of your file using SHA-256 technology.
+You can use this fingerprint to check
+whether a file has changed.
+</p>
+</div>
+
+<footer>
+<strong>AUREXA</strong><br>
+Secure. Verify. Empower.<br>
+© 2026 AUREXA
+</footer>
+
+<script>
+async function verifyFile(){
+
+ const file = document.getElementById("file").files[0];
+ const result = document.getElementById("result");
+
+ if(!file){
+  result.innerHTML="Please select a file first.";
+  return;
+ }
+
+ result.innerHTML="Generating fingerprint...";
+
+ try{
+  const data = await file.arrayBuffer();
+
+  const hash = await crypto.subtle.digest(
+   "SHA-256",data
+  );
+
+  const fingerprint = Array.from(
+   new Uint8Array(hash)
+  ).map(b=>b.toString(16).padStart(2,"0")).join("");
+
+  result.innerHTML=`
+   <p class="status">✓ FINGERPRINT GENERATED</p>
+   <p><b>File Name:</b> ${escapeHTML(file.name)}</p>
+   <p><b>File Size:</b> ${file.size} bytes</p>
+   <p><b>Algorithm:</b> SHA-256</p>
+   <p><b>Digital Fingerprint:</b></p>
+   <p class="hash">${fingerprint}</p>
+   <button onclick="copyHash('${fingerprint}')">
+   COPY FINGERPRINT
+   </button>
+  `;
+
+ }catch(error){
+  result.innerHTML="Verification failed. Please try again.";
+ }
+}
+
+function escapeHTML(value){
+ return value.replace(/[&<>"']/g, c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+async function copyHash(hash){
+ await navigator.clipboard.writeText(hash);
+ alert("Fingerprint copied!");
+}
+</script>
+
+</body>
+</html>
