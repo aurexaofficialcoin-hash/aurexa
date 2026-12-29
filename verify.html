@@ -3,51 +3,62 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AUREXA VERIFY 2.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUREXA VERIFY 3.0</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;padding:22px 15px;
- background:#080e1d;color:white;
- font-family:Arial,sans-serif;text-align:center
+ margin:0;background:#070d1b;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+ padding:25px 15px
 }
-.logo{color:#f2d16c;font-size:30px;font-weight:bold;letter-spacing:4px}
-h1{color:#80baff;margin-top:30px}
-p{color:#b9c7dc;line-height:1.6}
+.logo{font-size:32px;font-weight:bold;letter-spacing:5px;color:#f0ca76}
+.tag{color:#aebbd0;font-size:13px;letter-spacing:2px}
+h1{color:#e8c66a;margin:25px 0 8px}
+.intro{color:#aebbd0;line-height:1.6}
 .card{
- max-width:520px;margin:25px auto;padding:22px;
- background:#101c32;border:1px solid #29466e;
- border-radius:14px
+ max-width:550px;margin:25px auto;padding:25px 20px;
+ background:#101c32;border:1px solid #80672f;
+ border-radius:14px;text-align:left
 }
+h2{color:#f0ca76;text-align:center;font-size:21px}
+label{display:block;margin-top:18px;color:#dce5f5}
 input{
- width:100%;padding:13px;margin:12px 0;
- background:#182943;color:white;border-radius:8px
+ width:100%;padding:14px;margin-top:8px;
+ border:1px solid #40516b;border-radius:8px;
+ background:#182943;color:white
 }
 button{
- padding:13px 22px;border:0;border-radius:8px;
- background:#e8c65a;color:#080e1d;
- font-weight:bold;font-size:15px;margin-top:15px
+ width:100%;padding:14px;margin-top:18px;
+ background:linear-gradient(90deg,#b88b39,#f4d58b);
+ border:0;border-radius:8px;color:#101728;
+ font-size:15px;font-weight:bold;cursor:pointer
 }
 .result{
- margin-top:20px;padding:18px;background:#080e1d;
- border-radius:9px;overflow-wrap:anywhere
+ margin-top:18px;padding:16px;background:#080e1d;
+ border-radius:8px;overflow-wrap:anywhere;color:#cbd5e1;
+ text-align:center
 }
-.hash{font-size:12px;color:#80baff}
-.match{color:#6ee7a0;font-size:23px;font-weight:bold}
-.nomatch{color:#ff7777;font-size:23px;font-weight:bold}
-footer{margin:40px 0;color:#78879c;font-size:13px}
+.hash{font-size:11px;color:#80baff;word-break:break-all}
+.match{color:#6ee7a0;font-weight:bold;font-size:22px}
+.nomatch{color:#ff7777;font-weight:bold;font-size:22px}
+.note{font-size:12px;color:#91a2ba;line-height:1.6}
+footer{margin-top:40px;color:#8290a5;font-size:13px}
 </style>
 </head>
 <body>
 
 <div class="logo">AUREXA</div>
-<h1>AUREXA VERIFY 2.0</h1>
-<p>Digital File Integrity & Comparison System</p>
+<p class="tag">SECURE. VERIFY. EMPOWER.</p>
+
+<h1>AUREXA VERIFY 3.0</h1>
+<p class="intro">
+Digital File Integrity & Certificate Verification Platform
+</p>
 
 <div class="card">
-<h2>File Comparison</h2>
-<p>Select two files to compare their SHA-256 fingerprints.</p>
+<h2>01 — FILE VERIFICATION</h2>
+<p class="note">Compare two files using SHA-256 fingerprints.</p>
 
 <label>First File</label>
 <input type="file" id="file1">
@@ -56,72 +67,75 @@ footer{margin:40px 0;color:#78879c;font-size:13px}
 <input type="file" id="file2">
 
 <button onclick="compareFiles()">COMPARE FILES</button>
-
-<div id="result" class="result">
-Your comparison result will appear here.
+<div id="fileResult" class="result">
+Your file comparison result will appear here.
 </div>
 </div>
 
 <div class="card">
-<h2>How It Works</h2>
-<p>
-AUREXA generates SHA-256 fingerprints
-for both files and compares them.
-Matching fingerprints mean identical
-file contents.
+<h2>02 — CERTIFICATE VERIFICATION</h2>
+<p class="note">Enter a certificate ID to check the demo registry.</p>
+
+<label>Certificate ID</label>
+<input id="certificateId" placeholder="Example: AURX-DEMO-001">
+
+<button onclick="verifyCertificate()">VERIFY CERTIFICATE</button>
+
+<div id="certificateResult" class="result">
+Certificate verification result will appear here.
+</div>
+</div>
+
+<div class="card">
+<h2>HOW AUREXA WORKS</h2>
+<p class="note">
+AUREXA uses SHA-256 fingerprints to compare digital files.
+Certificate lookup currently uses a demonstration registry.
+Future versions will connect to a secure server and blockchain.
 </p>
 </div>
 
 <footer>
 <strong>AUREXA</strong><br>
-Secure. Verify. Empower.<br>
-© 2026 AUREXA
+AI + Blockchain Verification Ecosystem<br>
+Secure. Verify. Empower.<br><br>
+© 2026 AUREXA · Under Development
 </footer>
 
 <script>
 async function getHash(file){
- const data = await file.arrayBuffer();
- const hash = await crypto.subtle.digest("SHA-256",data);
+ const data=await file.arrayBuffer();
+ const hash=await crypto.subtle.digest("SHA-256",data);
  return Array.from(new Uint8Array(hash))
- .map(b=>b.toString(16).padStart(2,"0"))
- .join("");
+ .map(b=>b.toString(16).padStart(2,"0")).join("");
 }
 
 async function compareFiles(){
  const f1=document.getElementById("file1").files[0];
  const f2=document.getElementById("file2").files[0];
- const result=document.getElementById("result");
+ const result=document.getElementById("fileResult");
 
- if(!f1 || !f2){
-  result.textContent="Please select both files first.";
-  return;
+ if(!f1||!f2){
+ result.textContent="Please select both files.";
+ return;
  }
 
- result.textContent="Comparing files...";
-
+ result.textContent="Comparing...";
  try{
-  const [h1,h2]=await Promise.all([
-   getHash(f1),getHash(f2)
-  ]);
-
-  const same=h1===h2;
-
-  result.innerHTML=`
-   <div class="${same?'match':'nomatch'}">
-   ${same?'✓ MATCH':'✕ NOT MATCH'}
-   </div>
-   <p>First File: ${escapeHTML(f1.name)}</p>
-   <p>Second File: ${escapeHTML(f2.name)}</p>
-   <p><b>First Fingerprint</b></p>
-   <div class="hash">${h1}</div>
-   <p><b>Second Fingerprint</b></p>
-   <div class="hash">${h2}</div>
-   <p>${same?
-   'Both files have identical contents.':
-   'The file contents are different.'}</p>
-  `;
+ const [h1,h2]=await Promise.all([getHash(f1),getHash(f2)]);
+ const same=h1===h2;
+ result.innerHTML=`
+ <div class="${same?'match':'nomatch'}">
+ ${same?'✓ MATCH':'✕ NOT MATCH'}
+ </div>
+ <p>First File: ${escapeHTML(f1.name)}</p>
+ <p>Second File: ${escapeHTML(f2.name)}</p>
+ <p>First SHA-256</p><div class="hash">${h1}</div>
+ <p>Second SHA-256</p><div class="hash">${h2}</div>
+ <p>${same?'Identical file contents.':'Different file contents.'}</p>
+ `;
  }catch(e){
-  result.textContent="Comparison failed. Please try again.";
+ result.textContent="Comparison failed. Try again.";
  }
 }
 
@@ -131,6 +145,34 @@ function escapeHTML(s){
  '"':'&quot;',"'":'&#39;'
  }[c]));
 }
+
+function verifyCertificate(){
+ const id=document.getElementById("certificateId").value.trim();
+ const result=document.getElementById("certificateResult");
+
+ if(!id){
+ result.textContent="Please enter a Certificate ID.";
+ return;
+ }
+
+ if(id.toUpperCase()==="AURX-DEMO-001"){
+ result.innerHTML=`
+ <div class="match">✓ DEMO RECORD FOUND</div>
+ <p><b>Certificate ID:</b> AURX-DEMO-001</p>
+ <p><b>Project:</b> AUREXA</p>
+ <p><b>Record Type:</b> Demonstration Certificate</p>
+ <p><b>Status:</b> Demo Record</p>
+ <p class="note">This is a sample record, not an authentic issued certificate.</p>
+ `;
+ }else{
+ result.innerHTML=`
+ <div class="nomatch">✕ RECORD NOT FOUND</div>
+ <p>No matching record exists in the current demo registry.</p>
+ <p class="note">This does not establish that a real-world certificate is fake.</p>
+ `;
+ }
+}
 </script>
 </body>
 </html>
+
